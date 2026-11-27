@@ -45,6 +45,7 @@ using Trazza.Platform.Execution.Application.Internal.QueryServices;
 using Trazza.Platform.Execution.Domain.Repositories;
 using Trazza.Platform.Execution.Domain.Services;
 using Trazza.Platform.Execution.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using Trazza.Platform.Execution.Infrastructure.Persistence.EntityFrameworkCore.Seeding;
 using Trazza.Platform.Execution.Interfaces.Acl;
 using Trazza.Platform.Billing.Application.Internal;
 using Trazza.Platform.Billing.Application.Internal.CommandServices;
@@ -242,6 +243,8 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+await IotDeviceSeeder.SeedAsync(app.Services);
 
 app.Run();
 
