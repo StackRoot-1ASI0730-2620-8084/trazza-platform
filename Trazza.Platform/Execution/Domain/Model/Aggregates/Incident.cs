@@ -75,6 +75,12 @@ public class IotDevice
         SerialNumber = string.Empty;
     }
 
+    public IotDevice(string serialNumber)
+    {
+        SerialNumber = serialNumber;
+        Status = IotDeviceStatus.Available;
+    }
+
     public ulong Id { get; private set; }
     public string SerialNumber { get; private set; }
     public IotDeviceStatus Status { get; private set; }
