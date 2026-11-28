@@ -4,6 +4,12 @@ All notable changes to the **Trazza Platform** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-11-28
+
+### Added
+- **Service Execution & Monitoring (`Execution`)**: 20 simulated IoT devices (`SIM-IOT-001` to `SIM-IOT-020`) are seeded at startup when the `iot_devices` table is empty, so plans with IoT monitoring can be subscribed.
+- **GPS simulator (`tools/gps-simulator`)**: points can be sent as the carrier's phone (`PHONE`) or the simulated IoT device (`IOT`).
+
 ## [1.0.0] - 2026-11-13
 
 ### Added
