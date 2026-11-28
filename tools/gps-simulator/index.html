@@ -32,7 +32,7 @@
 <body>
 <header>
   <h1>Trazza GPS Simulator</h1>
-  <p>Envía puntos GPS a un viaje como si fuera el celular del transportista (POST /api/v1/trips/{id}/tracking-points).</p>
+  <p>Envía puntos GPS a un viaje como si fuera el celular del transportista o el dispositivo IoT del camión (POST /api/v1/trips/{id}/tracking-points).</p>
 </header>
 <main>
   <section class="card">
@@ -46,6 +46,11 @@
 
     <label for="trip">Viaje (recogido o en tránsito)</label>
     <select id="trip" disabled></select>
+    <label for="source">Fuente de los puntos</label>
+    <select id="source">
+      <option value="PHONE">Celular del transportista</option>
+      <option value="IOT">Dispositivo IoT simulado</option>
+    </select>
     <label for="interval">Segundos entre puntos</label>
     <input id="interval" type="number" min="1" max="60" value="3">
     <label for="steps">Puntos por tramo</label>
@@ -163,7 +168,7 @@
     if ($('deviate').checked) lat += 0.027;
     try {
       const result = await api('POST', `/api/v1/trips/${tripId}/tracking-points`, {
-        latitude: lat, longitude: lng, speedKmh: 35 + Math.round(Math.random() * 20), source: 'PHONE'
+        latitude: lat, longitude: lng, speedKmh: 35 + Math.round(Math.random() * 20), source: $('source').value
       });
       L.circleMarker([lat, lng], { radius: 4, color: result.alert ? '#b42318' : '#1d4ed8' }).addTo(layer);
       log(`Punto ${index}/${path.length} enviado (${lat.toFixed(5)}, ${lng.toFixed(5)}) estado ${result.tripStatus}`);
