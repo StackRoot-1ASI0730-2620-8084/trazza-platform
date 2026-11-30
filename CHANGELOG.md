@@ -4,6 +4,15 @@ All notable changes to the **Trazza Platform** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-11-29
+
+### Added
+- Swagger UI at `/swagger`, next to the Scalar reference at `/scalar/v1`.
+- `Trazza.Platform.Tests` project with xUnit unit tests and API acceptance tests (`WebApplicationFactory` with an in-memory database).
+
+### Changed
+- Supported cultures are `en-US` (default) and `es-419`; `en` and `es` are still accepted.
+
 ## [2.0.0] - 2026-11-28
 
 ### Added
