@@ -230,8 +230,13 @@ var localizationOptions = new RequestLocalizationOptions()
 
 app.UseRequestLocalization(localizationOptions);
 
-// OpenAPI and Scalar stay available in every environment, so the deployed API can be explored too.
+// OpenAPI, Swagger UI and Scalar stay available in every environment, so the deployed API can be explored too.
 app.MapOpenApi();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "Trazza Platform API v1");
+    options.RoutePrefix = "swagger";
+});
 app.MapScalarApiReference();
 
 app.UseCors("TrazzaWebAppPolicy");
