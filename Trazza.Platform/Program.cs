@@ -296,3 +296,5 @@ static string? FindDotEnvFile(string startDirectory)
     }
     return null;
 }
+
+public partial class Program;
