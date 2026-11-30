@@ -222,7 +222,8 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
-var supportedCultures = new[] { "en", "es" };
+// en-US (default) and es-419 per the statement; neutral "en" and "es" are accepted and share the same resources.
+var supportedCultures = new[] { "en-US", "es-419", "en", "es" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[0])
     .AddSupportedCultures(supportedCultures)
@@ -230,8 +231,13 @@ var localizationOptions = new RequestLocalizationOptions()
 
 app.UseRequestLocalization(localizationOptions);
 
-// OpenAPI and Scalar stay available in every environment, so the deployed API can be explored too.
+// OpenAPI, Swagger UI and Scalar stay available in every environment, so the deployed API can be explored too.
 app.MapOpenApi();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/openapi/v1.json", "Trazza Platform API v1");
+    options.RoutePrefix = "swagger";
+});
 app.MapScalarApiReference();
 
 app.UseCors("TrazzaWebAppPolicy");
@@ -290,3 +296,5 @@ static string? FindDotEnvFile(string startDirectory)
     }
     return null;
 }
+
+public partial class Program;

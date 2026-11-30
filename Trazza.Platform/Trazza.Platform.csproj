@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <InvariantGlobalization>false</InvariantGlobalization>
         <LangVersion>14</LangVersion>
-        <Version>2.0.0</Version>
+        <Version>2.1.0</Version>
         <RootNamespace>Trazza.Platform</RootNamespace>
     </PropertyGroup>
 
@@ -21,6 +21,7 @@
         <PackageReference Include="Humanizer" Version="3.0.10"/>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
         <PackageReference Include="Scalar.AspNetCore" Version="2.18.7" />
+        <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.1.7" />
         <PackageReference Include="BCrypt.Net-Next" Version="4.2.0"/>
         <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
         <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
