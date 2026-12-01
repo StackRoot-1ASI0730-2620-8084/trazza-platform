@@ -14,6 +14,7 @@ public class BearerSecuritySchemeTransformer : IOpenApiDocumentTransformer
         CancellationToken cancellationToken)
     {
         document.Info.Title = "Trazza Platform API";
+        document.Info.Version = typeof(BearerSecuritySchemeTransformer).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
 
         document.Components ??= new OpenApiComponents();
         document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
