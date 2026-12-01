@@ -16,6 +16,8 @@ public class ApiAcceptanceTests(TrazzaApiFactory factory) : IClassFixture<Trazza
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.True(document.RootElement.GetProperty("paths").TryGetProperty("/api/v1/authentication/sign-in", out _));
+        var expectedVersion = typeof(Program).Assembly.GetName().Version!.ToString(3);
+        Assert.Equal(expectedVersion, document.RootElement.GetProperty("info").GetProperty("version").GetString());
     }
 
     [Theory]
